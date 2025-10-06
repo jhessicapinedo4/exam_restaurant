@@ -1,0 +1,85 @@
+<% layout("layout") %>
+
+<div class="max-w-7xl mx-auto px-4">
+  <!-- Header -->
+  <div class="mb-8 text-center">
+    <h1 class="text-3xl font-bold text-gray-800 mb-3">Nuestro Menú</h1>
+    <p class="text-gray-600 max-w-2xl mx-auto">Deliciosos platos de nuestros restaurantes</p>
+  </div>
+
+  <!-- Actions -->
+  <div class="flex justify-between items-center mb-8">
+    <a href="/dishes/create" class="inline-flex items-center gap-2 px-5 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all duration-300 shadow-md hover:shadow-lg">
+      <i class="fas fa-plus-circle"></i>
+      Agregar Plato
+    </a>
+    
+    <% if (restaurantId) { %>
+      <a href="/restaurants" class="inline-flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors border border-gray-300 rounded-lg hover:border-gray-400">
+        <i class="fas fa-arrow-left"></i>
+        Volver a restaurantes
+      </a>
+    <% } %>
+  </div>
+
+  <!-- Dishes Grid -->
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+    <% dishes.forEach(dish => { %>
+      <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 overflow-hidden group">
+        <!-- Image -->
+        <% if (dish.imagen) { %>
+          <div class="h-48 bg-gray-200 overflow-hidden">
+            <img src="/uploads/<%= dish.imagen %>" alt="<%= dish.nombre %>" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+        <% } else { %>
+          <div class="h-48 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
+            <i class="fas fa-utensils text-gray-400 text-4xl"></i>
+          </div>
+        <% } %>
+        
+        <!-- Content -->
+        <div class="p-5">
+          <div class="flex justify-between items-start mb-3">
+            <h3 class="font-semibold text-gray-800 text-lg group-hover:text-green-600 transition-colors"><%= dish.nombre %></h3>
+            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-semibold">S/ <%= dish.precio %></span>
+          </div>
+          
+          <div class="flex items-center gap-2 text-gray-600 mb-4">
+            <i class="fas fa-store text-sm text-gray-400"></i>
+            <span class="text-sm"><%= dish.restaurant ? dish.restaurant.nombre : "Sin restaurante" %></span>
+          </div>
+          
+          <!-- Actions -->
+          <div class="flex items-center justify-between pt-4 border-t border-gray-100">
+            <div class="flex items-center gap-2">
+              <a href="/dishes/edit/<%= dish.id %>" 
+                 class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 rounded-lg">
+                <i class="fas fa-edit"></i>
+              </a>
+              <a href="/dishes/delete/<%= dish.id %>" 
+                 class="w-10 h-10 flex items-center justify-center text-gray-500 hover:text-red-600 hover:bg-red-50 transition-all duration-200 rounded-lg"
+                 onclick="return confirm('¿Estás seguro de eliminar este plato?')">
+                <i class="fas fa-trash"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+
+  <!-- Empty State -->
+  <% if (dishes.length === 0) { %>
+    <div class="text-center py-16">
+      <div class="w-20 h-20 bg-gradient-to-br from-green-100 to-green-200 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-inner">
+        <i class="fas fa-utensils text-green-500 text-2xl"></i>
+      </div>
+      <h3 class="text-2xl font-bold text-gray-800 mb-3">No hay platos</h3>
+      <p class="text-gray-600 mb-8 max-w-md mx-auto">Agrega platos deliciosos para mostrar en el menú</p>
+      <a href="/dishes/create" class="inline-flex items-center gap-3 px-6 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all duration-300 shadow-md hover:shadow-lg">
+        <i class="fas fa-plus-circle"></i>
+        Crear Primer Plato
+      </a>
+    </div>
+  <% } %>
+</div>
