@@ -1,22 +1,93 @@
 <% layout("layout") %>
 
-<h1 class="text-2xl font-bold mb-4">Editar Plato</h1>
+<div class="max-w-2xl mx-auto">
+  <!-- Header -->
+  <div class="mb-8 text-center">
+    <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-green-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-md">
+      <i class="fas fa-edit text-white text-2xl"></i>
+    </div>
+    <h1 class="text-3xl font-bold text-gray-800 mb-3">Editar Plato</h1>
+    <p class="text-gray-600">Actualiza la información del plato</p>
+  </div>
 
-<form action="/dishes/update/<%= dish.id %>" method="POST" enctype="multipart/form-data" class="space-y-4">
-  <input type="text" name="nombre" value="<%= dish.nombre %>" class="border p-2 w-full" required>
-  <input type="number" step="0.01" name="precio" value="<%= dish.precio %>" class="border p-2 w-full" required>
+  <!-- Form -->
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-8">
+    <form action="/dishes/update/<%= dish.id %>" method="POST" enctype="multipart/form-data" class="space-y-6">
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="fas fa-utensils text-green-500"></i>
+          Nombre del Plato
+        </label>
+        <input 
+          type="text" 
+          name="nombre" 
+          value="<%= dish.nombre %>" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200" 
+          required
+        >
+      </div>
 
-  <select name="restaurantId" class="border p-2 w-full" required>
-    <% restaurants.forEach(r => { %>
-      <option value="<%= r.id %>" <%= dish.restaurantId === r.id ? "selected" : "" %>><%= r.nombre %></option>
-    <% }) %>
-  </select>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="fas fa-tag text-green-500"></i>
+          Precio
+        </label>
+        <input 
+          type="number" 
+          step="0.01" 
+          name="precio" 
+          value="<%= dish.precio %>" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200" 
+          required
+        >
+      </div>
 
-  <input type="file" name="imagen" class="border p-2 w-full">
-  <% if (dish.imagen) { %>
-    <img src="/uploads/<%= dish.imagen %>" width="100">
-    <input type="hidden" name="oldImage" value="<%= dish.imagen %>">
-  <% } %>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="fas fa-store text-green-500"></i>
+          Restaurante
+        </label>
+        <select 
+          name="restaurantId" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200" 
+          required
+        >
+          <% restaurants.forEach(r => { %>
+            <option value="<%= r.id %>" <%= dish.restaurantId === r.id ? "selected" : "" %>><%= r.nombre %></option>
+          <% }) %>
+        </select>
+      </div>
 
-  <button type="submit" class="bg-blue-500 text-white px-4 py-2 rounded">Actualizar</button>
-</form>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-2 flex items-center gap-2">
+          <i class="fas fa-image text-green-500"></i>
+          Imagen del Plato
+        </label>
+        <input 
+          type="file" 
+          name="imagen" 
+          class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-green-50 file:text-green-700 hover:file:bg-green-100"
+        >
+        
+        <% if (dish.imagen) { %>
+          <div class="mt-3 flex items-center gap-4">
+            <img src="/uploads/<%= dish.imagen %>" width="80" class="rounded-lg shadow-sm">
+            <span class="text-sm text-gray-600">Imagen actual</span>
+            <input type="hidden" name="oldImage" value="<%= dish.imagen %>">
+          </div>
+        <% } %>
+      </div>
+
+      <div class="flex gap-4 pt-4">
+        <a href="/dishes" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 border border-gray-300 text-gray-700 rounded-xl hover:bg-gray-50 transition-all duration-200">
+          <i class="fas fa-arrow-left"></i>
+          Cancelar
+        </a>
+        <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-green-600 text-white rounded-xl hover:bg-green-700 transition-all duration-200 shadow-md hover:shadow-lg">
+          <i class="fas fa-sync-alt"></i>
+          Actualizar Plato
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
